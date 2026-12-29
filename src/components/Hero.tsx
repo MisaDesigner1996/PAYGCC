@@ -73,7 +73,7 @@ export function Hero({ onOpenContact }: HeroProps) {
               <button
                 type="button"
                 onClick={() => onOpenContact('contact')}
-                className="inline-flex h-[46px] min-w-[162px] items-center justify-center rounded-[5px] bg-[#7364FF] px-7 font-display text-[13.5px] font-medium text-white shadow-[0_8px_20px_rgba(115,100,255,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#5E4FE8] cursor-pointer"
+                className="btn-sheen inline-flex h-[46px] min-w-[162px] items-center justify-center rounded-[5px] bg-[#7364FF] px-7 font-display text-[13.5px] font-medium text-white shadow-[0_8px_20px_rgba(115,100,255,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#5E4FE8] cursor-pointer"
               >
                 Discover More
               </button>
@@ -126,7 +126,9 @@ export function Hero({ onOpenContact }: HeroProps) {
                     onChange={(e) => setCardNumber(e.target.value)}
                     className="w-full min-w-0 bg-transparent font-display text-[13.5px] font-medium tracking-wide text-[#475569] outline-none"
                   />
-                  <PaymentBadgeSvg id={selectedRail} className="h-5 w-auto shrink-0" />
+                  <span key={selectedRail} className="animate-rail-swap shrink-0">
+                    <PaymentBadgeSvg id={selectedRail} className="h-5 w-auto" />
+                  </span>
                 </div>
               </div>
 

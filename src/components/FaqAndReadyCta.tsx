@@ -66,7 +66,7 @@ export function FaqAndReadyCta({ onOpenContact }: FaqAndReadyCtaProps) {
               <button
                 type="button"
                 onClick={() => onOpenContact('trial')}
-                className="mt-5 inline-flex h-[44px] items-center justify-center rounded-[5px] bg-[#7364FF] px-9 font-display text-[13px] font-medium tracking-wider text-white shadow-[0_8px_20px_rgba(115,100,255,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#5C4DF0] cursor-pointer"
+                className="btn-sheen mt-5 inline-flex h-[44px] items-center justify-center rounded-[5px] bg-[#7364FF] px-9 font-display text-[13px] font-medium tracking-wider text-white shadow-[0_8px_20px_rgba(115,100,255,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#5C4DF0] cursor-pointer"
               >
                 TRY FOR FREE
               </button>

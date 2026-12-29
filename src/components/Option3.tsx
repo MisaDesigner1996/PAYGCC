@@ -210,7 +210,7 @@ export function Option3({ onOpenContact, onOpenLegal }: Option3Props) {
                   <button
                     type="button"
                     onClick={() => onOpenContact('trial')}
-                    className="inline-flex h-[40px] items-center justify-center rounded-full bg-[#54EFB7] px-5 text-[12.5px] font-semibold text-[#0d2f24] transition-all hover:-translate-y-0.5 hover:bg-[#3ee4a9] cursor-pointer"
+                    className="btn-sheen inline-flex h-[40px] items-center justify-center rounded-full bg-[#54EFB7] px-5 text-[12.5px] font-semibold text-[#0d2f24] transition-all hover:-translate-y-0.5 hover:bg-[#3ee4a9] cursor-pointer"
                   >
                     Try For Free
                   </button>
@@ -242,7 +242,7 @@ export function Option3({ onOpenContact, onOpenLegal }: Option3Props) {
               <div className="lg:col-span-8">
                 <div className="relative mx-auto h-[230px] w-full max-w-[290px] sm:h-[305px] sm:max-w-[500px] lg:ml-auto lg:mr-0 lg:-mb-36">
                   {/* Right card — Soft Mint Silver */}
-                  <div className="animate-float-soft absolute bottom-0 right-0 flex h-[190px] w-[124px] rotate-[16deg] flex-col justify-between rounded-[18px] bg-gradient-to-br from-[#F2FBF7] via-[#D9F4E9] to-[#A6E8CF] p-3.5 shadow-[0_24px_55px_rgba(15,23,42,0.16)] sm:h-[290px] sm:w-[190px] sm:rounded-[20px] sm:p-5">
+                  <div className="card-sheen card-sheen-slow animate-float-soft absolute bottom-0 right-0 flex h-[190px] w-[124px] rotate-[16deg] flex-col justify-between rounded-[18px] bg-gradient-to-br from-[#F2FBF7] via-[#D9F4E9] to-[#A6E8CF] p-3.5 shadow-[0_24px_55px_rgba(15,23,42,0.16)] sm:h-[290px] sm:w-[190px] sm:rounded-[20px] sm:p-5">
                     <span className="text-[9.5px] font-bold tracking-[0.14em] text-[#114233]/75 sm:text-[11px]">
                       PAYGCC
                     </span>
@@ -253,7 +253,7 @@ export function Option3({ onOpenContact, onOpenLegal }: Option3Props) {
                   </div>
 
                   {/* Center card — Pale Sky/Purple tint */}
-                  <div className="animate-float-gentle absolute bottom-2 left-1/2 flex h-[198px] w-[128px] -translate-x-1/2 rotate-[2deg] flex-col justify-between rounded-[18px] bg-gradient-to-br from-[#E4E9FF] via-[#CBD3FF] to-[#9AA8FF] p-3.5 shadow-[0_28px_60px_rgba(15,23,42,0.18)] sm:h-[300px] sm:w-[195px] sm:rounded-[20px] sm:p-5">
+                  <div className="card-sheen animate-float-gentle absolute bottom-2 left-1/2 flex h-[198px] w-[128px] -translate-x-1/2 rotate-[2deg] flex-col justify-between rounded-[18px] bg-gradient-to-br from-[#E4E9FF] via-[#CBD3FF] to-[#9AA8FF] p-3.5 shadow-[0_28px_60px_rgba(15,23,42,0.18)] sm:h-[300px] sm:w-[195px] sm:rounded-[20px] sm:p-5">
                     <span className="text-[9.5px] font-bold tracking-[0.14em] text-[#282266]/80 sm:text-[11px]">
                       PAYGCC
                     </span>
@@ -264,7 +264,7 @@ export function Option3({ onOpenContact, onOpenLegal }: Option3Props) {
                   </div>
 
                   {/* Left card — Deep Slate Black (exact focal hero card) */}
-                  <div className="animate-float-soft absolute bottom-0 left-0 flex h-[190px] w-[126px] -rotate-[16deg] flex-col justify-between rounded-[18px] bg-gradient-to-br from-[#314655] via-[#1C252C] to-[#0D1115] p-3.5 text-white shadow-[0_32px_70px_rgba(15,23,42,0.38)] sm:h-[290px] sm:w-[192px] sm:rounded-[20px] sm:p-5">
+                  <div className="card-sheen card-sheen-dark animate-float-soft absolute bottom-0 left-0 flex h-[190px] w-[126px] -rotate-[16deg] flex-col justify-between rounded-[18px] bg-gradient-to-br from-[#314655] via-[#1C252C] to-[#0D1115] p-3.5 text-white shadow-[0_32px_70px_rgba(15,23,42,0.38)] sm:h-[290px] sm:w-[192px] sm:rounded-[20px] sm:p-5">
                     <div className="flex items-center justify-between">
                       <PaygccLogo className="h-4 w-auto sm:h-5" />
                       <span className="text-[8.5px] font-bold tracking-[0.14em] text-[#54EFB7] sm:text-[10px]">

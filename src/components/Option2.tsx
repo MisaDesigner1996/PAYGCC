@@ -379,7 +379,7 @@ export function Option2({ onOpenContact }: Option2Props) {
                   className="pointer-events-none absolute -right-6 top-6 h-40 w-40 rounded-full bg-[#B5C689]/35 blur-3xl"
                 />
 
-                <div className="relative z-10 w-full max-w-[270px] rounded-[14px] bg-white px-5 py-6 text-center shadow-[0_18px_42px_rgba(15,23,42,0.16)] transition-transform duration-300 group-hover:-translate-y-1">
+                <div className="card-sheen relative z-10 w-full max-w-[270px] rounded-[14px] bg-white px-5 py-6 text-center shadow-[0_18px_42px_rgba(15,23,42,0.16)] transition-transform duration-300 group-hover:-translate-y-1.5">
                   <div className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-slate-100 bg-slate-50 px-2.5 py-1">
                     <PaygccLogo className="h-3.5 w-auto" />
                     <span className="text-[10px] font-bold tracking-[0.08em] text-[#111111]">
@@ -395,7 +395,7 @@ export function Option2({ onOpenContact }: Option2Props) {
                   <button
                     type="button"
                     onClick={() => onOpenContact('trial')}
-                    className="mt-4 inline-flex h-[34px] w-full items-center justify-center rounded-full bg-[#0a0b0f] text-[11.5px] font-semibold text-white transition-colors hover:bg-[#1f2937] cursor-pointer"
+                    className="btn-sheen mt-4 inline-flex h-[34px] w-full items-center justify-center rounded-full bg-[#0a0b0f] text-[11.5px] font-semibold text-white transition-colors hover:bg-[#1f2937] cursor-pointer"
                   >
                     Try For Free
                   </button>
@@ -430,7 +430,7 @@ export function Option2({ onOpenContact }: Option2Props) {
                   className="pointer-events-none absolute -top-8 left-4 h-40 w-40 rounded-full bg-white/45 blur-3xl"
                 />
 
-                <div className="relative z-10 w-full max-w-[270px] rounded-[14px] bg-white p-4 shadow-[0_18px_42px_rgba(15,23,42,0.12)] transition-transform duration-300 group-hover:-translate-y-1 sm:p-5">
+                <div className="card-sheen card-sheen-slow relative z-10 w-full max-w-[270px] rounded-[14px] bg-white p-4 shadow-[0_18px_42px_rgba(15,23,42,0.12)] transition-transform duration-300 group-hover:-translate-y-1.5 sm:p-5">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-[12.5px] font-medium text-[#111111]">
                       Buy now and pay later
@@ -486,7 +486,7 @@ export function Option2({ onOpenContact }: Option2Props) {
                   className="pointer-events-none absolute -bottom-8 left-1/3 h-40 w-40 rounded-full bg-[#A8BA8E]/40 blur-3xl"
                 />
 
-                <div className="relative z-10 w-full max-w-[270px] rounded-[14px] bg-white px-5 py-6 text-center shadow-[0_18px_42px_rgba(15,23,42,0.14)] transition-transform duration-300 group-hover:-translate-y-1">
+                <div className="card-sheen card-sheen-slow relative z-10 w-full max-w-[270px] rounded-[14px] bg-white px-5 py-6 text-center shadow-[0_18px_42px_rgba(15,23,42,0.14)] transition-transform duration-300 group-hover:-translate-y-1.5">
                   <div className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-slate-100 bg-slate-50 px-2.5 py-1">
                     <PaygccLogo className="h-3.5 w-auto" />
                     <span className="text-[10px] font-bold tracking-[0.08em] text-[#111111]">

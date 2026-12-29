@@ -15,6 +15,7 @@ import { Footer } from './components/Footer';
 import { Option2 } from './components/Option2';
 import { Option3 } from './components/Option3';
 import { ContactModal, LegalModal } from './components/Modals';
+import { ScrollProgressBar } from './components/MotionPrimitives';
 
 export default function App() {
   const [designOption, setDesignOption] = useState<'option1' | 'option2' | 'option3'>('option3');
@@ -45,6 +46,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-white text-[#222222]">
+      <ScrollProgressBar />
       {designOption === 'option3' ? (
         <Option3 onOpenContact={openContact} onOpenLegal={setLegalDoc} />
       ) : designOption === 'option2' ? (
