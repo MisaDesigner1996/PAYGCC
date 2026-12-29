@@ -1,5 +1,19 @@
 import { useState } from 'react';
-import { Check, Menu, Minus, Plus, Star, X } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Building2,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  CreditCard,
+  Menu,
+  Minus,
+  Plus,
+  ShoppingCart,
+  Star,
+  Wallet,
+  X,
+} from 'lucide-react';
 import { PaygccLogo, PaymentBadgeSvg } from './BrandAssets';
 import { ClientsCarousel } from './ClientsCarousel';
 import { CountUpStat, Reveal } from './MotionPrimitives';
@@ -80,9 +94,88 @@ const PLAN_CARDS = [
   },
 ];
 
+const BENEFIT_SLIDES = [
+  {
+    id: 'quick-setup',
+    title: 'Quick & Easy Setup',
+    shortDesc: 'Virtually seamless migration to PAYGCC.',
+    fullDesc:
+      'Our process is virtually seamless, so as not to interrupt the flow of business and ensure that you will not face any disconnections from your customers while migrating your payment system to PAYGCC.',
+    image: '/src/assets/images/opt3_direct_bank_1798543861041.jpg',
+    imageAlt: 'Business owner reviewing documents in a modern glass office',
+    icon: Building2,
+    actionMode: 'trial' as const,
+    leftStatLabel: 'Bahrain & GCC Startups',
+    leftStatValue: '75%',
+    rightTopText: 'Zero-downtime setup',
+    rightBottomValue: '0%',
+    rightBottomLabel: 'Percentage Per Sale',
+    checklist: [
+      'Virtually seamless process',
+      'No business interruption',
+      'Zero customer disconnections',
+      'Direct local bank connection',
+    ],
+  },
+  {
+    id: 'alternative-financing',
+    title: 'Alternative Financing',
+    shortDesc: 'Buy now and pay later financing.',
+    fullDesc:
+      'Offer your customers the chance to buy now and pay later through PAYGCC special financing feature.',
+    image: '/src/assets/images/opt3_quick_setup_1798543860972.jpg',
+    imageAlt: 'Entrepreneur smiling beside laptop in a modern office studio',
+    icon: CreditCard,
+    actionMode: 'contact' as const,
+    leftStatLabel: 'Payment Gateways',
+    leftStatValue: '6+',
+    rightTopText: 'Buy now & pay later',
+    rightBottomValue: '0%',
+    rightBottomLabel: 'Extra Fee Per Sale',
+    checklist: [
+      '4 monthly installments',
+      'Buy now and pay later',
+      'PAYGCC special financing',
+      'One contract, one service',
+    ],
+  },
+  {
+    id: 'upgraded-checkout',
+    title: 'Upgraded Checkout Experience',
+    shortDesc: 'Pay anywhere and anytime.',
+    fullDesc:
+      'PAYGCC ensures that your site is equipped for preparing payments at all times that permits your clients to pay anywhere and anytime.',
+    image: '/src/assets/images/opt3_ecommerce_owner_1798543861653.jpg',
+    imageAlt: 'E-commerce store owner working on a laptop beside shipping boxes',
+    icon: ShoppingCart,
+    actionMode: 'contact' as const,
+    leftStatLabel: 'Platform Plugins',
+    leftStatValue: '7',
+    rightTopText: 'Pay anywhere & anytime',
+    rightBottomValue: 'SMS & EMAIL',
+    rightBottomLabel: 'Payment Links',
+    checklist: [
+      'Instant online registration for free',
+      'Data stays private and protected',
+      'Collect fees anywhere',
+      'Manage records easily',
+    ],
+  },
+] as const;
+
 export function Option3({ onOpenContact, onOpenLegal }: Option3Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
+  const [activeBenefitIdx, setActiveBenefitIdx] = useState(1);
+
+  const totalBenefits = BENEFIT_SLIDES.length;
+  const prevBenefitIdx = (activeBenefitIdx - 1 + totalBenefits) % totalBenefits;
+  const nextBenefitIdx = (activeBenefitIdx + 1) % totalBenefits;
+  const activeBenefit = BENEFIT_SLIDES[activeBenefitIdx];
+  const prevBenefit = BENEFIT_SLIDES[prevBenefitIdx];
+  const nextBenefit = BENEFIT_SLIDES[nextBenefitIdx];
+  const PrevIcon = prevBenefit.icon;
+  const NextIcon = nextBenefit.icon;
 
   return (
     <div
@@ -362,83 +455,254 @@ export function Option3({ onOpenContact, onOpenLegal }: Option3Props) {
       </section>
 
       {/* ══════════════════════════════════════════════════════════════════
-          3. SPLIT 3-CARD FAN — "Quick & Easy Setup"
+          3. 3-CARD SPOTLIGHT CAROUSEL — "Quick Summary of the Benefits of PAYGCC"
+             Uses Option 3's exact editorial serif typography & light mint/slate palette
       ══════════════════════════════════════════════════════════════════ */}
-      <section id="opt3-features" className="overflow-hidden bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-[1140px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
-            {/* Left fanned card trio centered cleanly on mobile & desktop */}
-            <Reveal direction="left" className="lg:col-span-6 lg:-ml-6">
-              <div className="relative mx-auto h-[265px] w-full max-w-[300px] sm:h-[365px] sm:max-w-[440px]">
-                <div className="animate-float-soft absolute right-0 top-1 flex h-[210px] w-[142px] rotate-[16deg] flex-col justify-between rounded-[20px] bg-gradient-to-br from-[#F2FBF7] to-[#B7F2DC] p-4 shadow-xl sm:h-[310px] sm:w-[205px] sm:rounded-[22px] sm:p-5">
-                  <span className="text-[10px] font-bold tracking-widest text-[#114233]/75 sm:text-[11px]">
-                    PAYGCC
-                  </span>
-                  <div className="flex items-center justify-between">
-                    <div className="h-5 w-7 rounded bg-white/80 sm:h-7 sm:w-9" />
-                    <PaymentBadgeSvg id="visa" className="h-3.5 w-auto sm:h-4" />
+      <section
+        id="opt3-features"
+        className="relative overflow-hidden border-y border-slate-200/70 bg-gradient-to-br from-[#F3F5F1] via-[#F7F8F5] to-[#EEFBF5] py-20 text-[#111111] lg:py-28"
+      >
+        {/* Subtle concentric circular rings & soft mint/lavender ambient glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[680px] w-[680px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#54EFB7]/18 blur-[120px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[12%] top-[20%] h-[420px] w-[420px] rounded-full bg-[#7364FF]/8 blur-[110px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-[56%] h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#314655]/[0.06]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-[56%] h-[820px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#314655]/[0.045]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-[56%] h-[1120px] w-[1120px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#314655]/[0.03]"
+        />
+
+        <div className="relative z-10 mx-auto max-w-[1220px] px-5 sm:px-8">
+          {/* Header row: Title + subtitle left, circular prev/next arrows right */}
+          <Reveal>
+            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+              <div>
+                <h2
+                  className="text-[clamp(2.1rem,4vw,3.35rem)] font-medium leading-[1.08] tracking-[-0.03em] text-[#111111]"
+                  style={{ fontFamily: 'var(--font-opt2-serif)' }}
+                >
+                  Quick Summary of the Benefits of PAYGCC
+                </h2>
+                <p className="mt-3 max-w-2xl text-[14.5px] leading-[1.6] text-slate-500">
+                  Our process is virtually seamless, so as not to interrupt the flow of business and
+                  ensure that you will not face any disconnections from your customers while
+                  migrating your payment system to PAYGCC.
+                </p>
+              </div>
+
+              <div className="flex shrink-0 items-center gap-2.5">
+                <button
+                  type="button"
+                  aria-label="Previous benefit"
+                  onClick={() => setActiveBenefitIdx(prevBenefitIdx)}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300/80 bg-white text-[#111111] shadow-[0_4px_14px_rgba(15,23,42,0.05)] transition-all duration-200 hover:-translate-x-0.5 hover:border-[#7364FF] hover:text-[#7364FF] cursor-pointer"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next benefit"
+                  onClick={() => setActiveBenefitIdx(nextBenefitIdx)}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300/80 bg-white text-[#111111] shadow-[0_4px_14px_rgba(15,23,42,0.05)] transition-all duration-200 hover:translate-x-0.5 hover:border-[#7364FF] hover:text-[#7364FF] cursor-pointer"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* 3-card spotlight stage */}
+          <div className="mt-12 grid grid-cols-1 items-center gap-6 lg:mt-14 lg:grid-cols-12 lg:gap-7">
+            {/* Left dimmed side card */}
+            <button
+              key={`prev-${prevBenefit.id}`}
+              type="button"
+              onClick={() => setActiveBenefitIdx(prevBenefitIdx)}
+              aria-label={`View ${prevBenefit.title}`}
+              className="animate-side-shift group relative hidden h-[340px] w-full overflow-hidden rounded-[22px] border border-slate-200/80 bg-white text-left shadow-[0_14px_34px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#54EFB7] lg:col-span-3 lg:block cursor-pointer"
+            >
+              <img
+                src={prevBenefit.image}
+                alt={prevBenefit.imageAlt}
+                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0d2f24]/90 via-[#314655]/45 to-[#314655]/20 transition-opacity duration-300 group-hover:opacity-85" />
+              <div className="absolute inset-x-0 bottom-0 p-5 transition-transform duration-300 group-hover:-translate-y-1">
+                <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl border border-white/30 bg-[#54EFB7]/25 backdrop-blur-md">
+                  <PrevIcon className="h-4 w-4 text-[#54EFB7]" />
+                </div>
+                <p
+                  className="text-[20px] font-medium leading-tight tracking-[-0.02em] text-white"
+                  style={{ fontFamily: 'var(--font-opt2-serif)' }}
+                >
+                  {prevBenefit.title}
+                </p>
+              </div>
+            </button>
+
+            {/* Center expanded active spotlight card */}
+            <article
+              key={activeBenefit.id}
+              className="animate-spotlight-rise relative overflow-hidden rounded-[24px] border border-[#54EFB7]/70 bg-white shadow-[0_24px_60px_rgba(15,23,42,0.1)] lg:col-span-6"
+            >
+              {/* Photo top area */}
+              <div className="relative h-[285px] overflow-hidden sm:h-[335px]">
+                <img
+                  src={activeBenefit.image}
+                  alt={activeBenefit.imageAlt}
+                  className="h-full w-full object-cover object-top"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0d2f24]/35 via-transparent to-[#0d2f24]/10" />
+
+                {/* Top-right circular arrow button */}
+                <button
+                  type="button"
+                  aria-label={`Get started with ${activeBenefit.title}`}
+                  onClick={() => onOpenContact(activeBenefit.actionMode)}
+                  className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/80 bg-white/90 text-[#111111] shadow-md backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-[#54EFB7] hover:bg-[#54EFB7] hover:text-[#0d2f24] cursor-pointer"
+                >
+                  <ArrowUpRight className="h-4 w-4" />
+                </button>
+
+                {/* Left floating frosted glass stat card */}
+                <div
+                  className="animate-panel-rise absolute left-4 top-1/2 hidden w-[178px] -translate-y-1/2 rounded-[14px] border border-white/85 bg-white/85 p-3.5 text-[#111111] shadow-[0_14px_34px_rgba(15,23,42,0.12)] backdrop-blur-md sm:block"
+                  style={{ animationDelay: '100ms' }}
+                >
+                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EEFBF5] text-[#1CB98A]">
+                    <Wallet className="h-3.5 w-3.5" />
                   </div>
+                  <p className="mt-2.5 text-[10.5px] font-medium text-slate-500">
+                    {activeBenefit.leftStatLabel}
+                  </p>
+                  <p className="mt-0.5 text-[22px] font-semibold leading-tight tracking-tight text-[#111111] tabular-nums">
+                    {activeBenefit.leftStatValue}
+                  </p>
                 </div>
 
-                <div className="animate-float-gentle absolute left-1/2 top-4 flex h-[215px] w-[145px] -translate-x-1/2 -rotate-[4deg] flex-col justify-between rounded-[20px] bg-gradient-to-br from-[#E3E8FF] to-[#9AA8FF] p-4 shadow-2xl sm:top-6 sm:h-[315px] sm:w-[210px] sm:rounded-[22px] sm:p-5">
-                  <span className="text-[10px] font-bold tracking-widest text-[#282266]/80 sm:text-[11px]">
-                    PAYGCC
-                  </span>
-                  <div className="flex items-center justify-between">
-                    <div className="h-5 w-7 rounded bg-white/80 sm:h-7 sm:w-9" />
-                    <PaymentBadgeSvg id="mastercard" className="h-4 w-auto sm:h-5" />
+                {/* Right stacked floating frosted glass badges */}
+                <div className="absolute bottom-5 right-4 hidden flex-col items-end gap-2.5 sm:flex">
+                  <div
+                    className="animate-panel-rise flex items-center gap-2 rounded-[12px] border border-white/85 bg-white/85 px-3 py-2 text-[#111111] shadow-[0_12px_28px_rgba(15,23,42,0.12)] backdrop-blur-md"
+                    style={{ animationDelay: '140ms' }}
+                  >
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EEFBF5]">
+                      <Check className="h-3 w-3 text-[#1CB98A]" />
+                    </span>
+                    <span className="text-[11px] font-medium leading-tight text-[#2d3538]">
+                      {activeBenefit.rightTopText}
+                    </span>
                   </div>
-                </div>
 
-                <div className="animate-float-soft absolute left-0 top-10 flex h-[210px] w-[142px] -rotate-[22deg] flex-col justify-between rounded-[20px] bg-gradient-to-br from-[#314655] to-[#0E1318] p-4 text-white shadow-[0_26px_55px_rgba(15,23,42,0.34)] sm:top-14 sm:h-[310px] sm:w-[205px] sm:rounded-[22px] sm:p-5">
-                  <span className="text-[10px] font-bold tracking-widest text-[#54EFB7] sm:text-[11px]">
-                    PAYGCC
-                  </span>
-                  <div className="flex items-center justify-between">
-                    <PaymentBadgeSvg
-                      id="benefit"
-                      className="h-4 w-auto rounded bg-white px-1 py-0.5 sm:h-5"
-                    />
-                    <span className="text-[9px] text-slate-300 sm:text-[10px]">Direct Bank</span>
+                  <div
+                    className="animate-panel-rise flex items-center gap-2.5 rounded-[12px] border border-white/85 bg-white/85 px-3 py-2 text-[#111111] shadow-[0_12px_28px_rgba(15,23,42,0.12)] backdrop-blur-md"
+                    style={{ animationDelay: '220ms' }}
+                  >
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F3F1FF] text-[#7364FF]">
+                      <CreditCard className="h-3.5 w-3.5" />
+                    </span>
+                    <div className="leading-tight">
+                      <p className="text-[15px] font-semibold tracking-tight text-[#111111]">
+                        {activeBenefit.rightBottomValue}
+                      </p>
+                      <p className="text-[9.5px] text-slate-500">
+                        {activeBenefit.rightBottomLabel}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
-            </Reveal>
 
-            {/* Right serif copy & dual pill buttons */}
-            <Reveal direction="right" delayMs={100} className="lg:col-span-6 lg:pl-8">
-              <h2
-                className="text-[clamp(2.25rem,3.8vw,3.3rem)] font-medium leading-[1.08] tracking-[-0.025em] text-[#111111]"
-                style={{ fontFamily: 'var(--font-opt2-serif)' }}
+              {/* Bottom soft mint-to-lavender panel smoothly rises upward */}
+              <div
+                className="animate-panel-rise border-t border-slate-100 bg-gradient-to-br from-[#EEFBF5] via-white to-[#F3F1FF] px-6 py-7 sm:px-8 sm:py-8"
+                style={{ animationDelay: '60ms' }}
               >
-                Quick &amp; Easy
-                <br />
-                Setup
-              </h2>
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-12 sm:items-start">
+                  <div className="sm:col-span-6">
+                    <h3
+                      className="text-[24px] font-medium leading-[1.15] tracking-[-0.02em] text-[#111111] sm:text-[26px]"
+                      style={{ fontFamily: 'var(--font-opt2-serif)' }}
+                    >
+                      {activeBenefit.title}
+                    </h3>
+                    <p className="mt-2 text-[13px] leading-[1.58] text-slate-600">
+                      {activeBenefit.fullDesc}
+                    </p>
+                  </div>
 
-              <p className="mt-6 max-w-md text-[14.5px] leading-[1.68] text-slate-600">
-                Our process is virtually seamless, so as not to interrupt the flow of business and
-                ensure that you will not face any disconnections from your customers while migrating
-                your payment system to PAYGCC.
-              </p>
-
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => onOpenContact('trial')}
-                  className="inline-flex h-[42px] items-center justify-center rounded-full bg-[#54EFB7] px-6 text-[13px] font-semibold text-[#0d2f24] transition-all hover:-translate-y-0.5 hover:bg-[#3ee4a9] cursor-pointer"
-                >
-                  Try For Free
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onOpenContact('contact')}
-                  className="inline-flex h-[42px] items-center justify-center rounded-full border border-slate-300 bg-white px-6 text-[13px] font-medium text-[#111111] transition-colors hover:border-[#7364FF] hover:text-[#7364FF] cursor-pointer"
-                >
-                  Learn more
-                </button>
+                  <ul className="space-y-2.5 sm:col-span-6 sm:pl-4">
+                    {activeBenefit.checklist.map((item, idx) => (
+                      <li
+                        key={item}
+                        className="animate-panel-rise flex items-start gap-2.5 text-[12.5px] font-medium text-[#2d3538]"
+                        style={{ animationDelay: `${110 + idx * 55}ms` }}
+                      >
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1FB98B]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            </Reveal>
+            </article>
+
+            {/* Right dimmed side card */}
+            <button
+              key={`next-${nextBenefit.id}`}
+              type="button"
+              onClick={() => setActiveBenefitIdx(nextBenefitIdx)}
+              aria-label={`View ${nextBenefit.title}`}
+              className="animate-side-shift group relative hidden h-[340px] w-full overflow-hidden rounded-[22px] border border-slate-200/80 bg-white text-left shadow-[0_14px_34px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#54EFB7] lg:col-span-3 lg:block cursor-pointer"
+              style={{ animationDelay: '45ms' }}
+            >
+              <img
+                src={nextBenefit.image}
+                alt={nextBenefit.imageAlt}
+                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0d2f24]/90 via-[#314655]/45 to-[#314655]/20 transition-opacity duration-300 group-hover:opacity-85" />
+              <div className="absolute inset-x-0 bottom-0 p-5 transition-transform duration-300 group-hover:-translate-y-1">
+                <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl border border-white/30 bg-[#54EFB7]/25 backdrop-blur-md">
+                  <NextIcon className="h-4 w-4 text-[#54EFB7]" />
+                </div>
+                <p
+                  className="text-[20px] font-medium leading-tight tracking-[-0.02em] text-white"
+                  style={{ fontFamily: 'var(--font-opt2-serif)' }}
+                >
+                  {nextBenefit.title}
+                </p>
+              </div>
+            </button>
+          </div>
+
+          {/* Mobile quick selector pills below center card */}
+          <div className="mt-6 flex items-center justify-center gap-2 lg:hidden">
+            {BENEFIT_SLIDES.map((slide, idx) => (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={() => setActiveBenefitIdx(idx)}
+                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                  idx === activeBenefitIdx
+                    ? 'w-7 bg-[#1CB98A]'
+                    : 'w-2 bg-slate-300 hover:bg-slate-400'
+                }`}
+                aria-label={`Select ${slide.title}`}
+              />
+            ))}
           </div>
         </div>
       </section>
