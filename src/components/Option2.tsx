@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   ArrowRight,
-  CreditCard,
+  ChevronRight,
   Layers,
   Menu,
   MessageSquare,
@@ -354,87 +354,175 @@ export function Option2({ onOpenContact }: Option2Props) {
       </section>
 
       {/* ══════════════════════════════════════════════════════════════════
-          4. SPLIT 3-CARD FAN SECTION — "Quick & Easy Setup"
-             (Exact Option 1 copy & actions in Option 2 fanned layout)
+          4. 3-COLUMN FEATURE SHOWCASE — "Quick Summary of the Benefits of PAYGCC"
+             Reference layout with diffused organic gradient cards and exact
+             user-supplied heading & 3 benefit card texts
       ══════════════════════════════════════════════════════════════════ */}
-      <section id="features" className="overflow-hidden bg-white py-16 lg:py-24">
+      <section id="features" className="bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-[1140px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
-            {/* Left: Fanned trio of tilted cards centered cleanly on every screen width */}
-            <Reveal direction="left" className="lg:col-span-6">
-              <div className="relative mx-auto h-[265px] w-full max-w-[300px] sm:h-[365px] sm:max-w-[440px]">
-                {/* Back soft purple card */}
-                <div className="animate-float-soft absolute right-0 top-1 flex h-[210px] w-[142px] rotate-[16deg] flex-col justify-between rounded-[20px] bg-gradient-to-br from-[#EDE9FE] to-[#CFC7FF] p-4 shadow-xl sm:h-[310px] sm:w-[205px] sm:rounded-[22px] sm:p-5">
-                  <span className="text-[10px] font-bold tracking-widest text-[#314655]/80 sm:text-[11px]">
-                    PAYGCC
-                  </span>
-                  <div className="flex items-center justify-between">
-                    <div className="h-5 w-7 rounded bg-white/80 sm:h-7 sm:w-9" />
-                    <PaymentBadgeSvg id="visa" className="h-3.5 w-auto sm:h-4" />
-                  </div>
-                </div>
+          <Reveal>
+            <h2 className="text-[clamp(1.95rem,3.4vw,2.65rem)] font-medium leading-[1.12] tracking-[-0.03em] text-[#111111]">
+              Quick Summary of the Benefits of PAYGCC
+            </h2>
+          </Reveal>
 
-                {/* Middle mint card */}
-                <div className="animate-float-gentle absolute left-1/2 top-4 flex h-[215px] w-[145px] -translate-x-1/2 -rotate-[4deg] flex-col justify-between rounded-[20px] bg-gradient-to-br from-[#8FF7D0] to-[#27CE9A] p-4 shadow-2xl sm:top-6 sm:h-[315px] sm:w-[210px] sm:rounded-[22px] sm:p-5">
-                  <span className="text-[10px] font-bold tracking-widest text-[#114233] sm:text-[11px]">
-                    PAYGCC
-                  </span>
-                  <div className="flex items-center justify-between">
-                    <div className="h-5 w-7 rounded bg-white/75 sm:h-7 sm:w-9" />
-                    <PaymentBadgeSvg id="mastercard" className="h-4 w-auto sm:h-5" />
-                  </div>
-                </div>
+          <div className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-3 lg:gap-8">
+            {/* Card 1 — Quick & Easy Setup */}
+            <Reveal delayMs={0} className="flex h-full flex-col">
+              <div className="group relative flex aspect-[1.06/1] w-full items-center justify-center overflow-hidden rounded-[14px] bg-[radial-gradient(circle_at_78%_16%,#9EB379_0%,#48754E_42%,#1E4B32_100%)] p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-8">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-10 -bottom-10 h-44 w-44 rounded-full bg-[#133524]/45 blur-3xl"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-6 top-6 h-40 w-40 rounded-full bg-[#B5C689]/35 blur-3xl"
+                />
 
-                {/* Front dark slate card */}
-                <div className="animate-float-soft absolute left-0 top-10 flex h-[210px] w-[142px] -rotate-[22deg] flex-col justify-between rounded-[20px] bg-gradient-to-br from-[#314655] to-[#111820] p-4 text-white shadow-[0_26px_55px_rgba(15,23,42,0.35)] sm:top-14 sm:h-[310px] sm:w-[205px] sm:rounded-[22px] sm:p-5">
-                  <span className="text-[10px] font-bold tracking-widest text-[#54EFB7] sm:text-[11px]">
-                    PAYGCC
-                  </span>
-                  <div className="space-y-2 sm:space-y-3">
-                    <div className="flex items-center justify-between">
-                      <PaymentBadgeSvg
-                        id="benefit"
-                        className="h-4 w-auto rounded bg-white px-1 py-0.5 sm:h-5"
-                      />
-                      <CreditCard className="h-4 w-4 text-white/70 sm:h-5 sm:w-5" />
-                    </div>
-                    <p className="text-[9px] text-slate-300 sm:text-[10px]">Direct Bank Account</p>
+                <div className="relative z-10 w-full max-w-[270px] rounded-[14px] bg-white px-5 py-6 text-center shadow-[0_18px_42px_rgba(15,23,42,0.16)] transition-transform duration-300 group-hover:-translate-y-1">
+                  <div className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-slate-100 bg-slate-50 px-2.5 py-1">
+                    <PaygccLogo className="h-3.5 w-auto" />
+                    <span className="text-[10px] font-bold tracking-[0.08em] text-[#111111]">
+                      PAYGCC
+                    </span>
                   </div>
+                  <p className="mt-3.5 text-[16px] font-semibold tracking-[-0.02em] text-[#111111]">
+                    Quick &amp; Easy Setup
+                  </p>
+                  <p className="mt-1.5 text-[11px] leading-[1.45] text-slate-500">
+                    Seamless migration with zero disconnections from your customers.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => onOpenContact('trial')}
+                    className="mt-4 inline-flex h-[34px] w-full items-center justify-center rounded-full bg-[#0a0b0f] text-[11.5px] font-semibold text-white transition-colors hover:bg-[#1f2937] cursor-pointer"
+                  >
+                    Try For Free
+                  </button>
                 </div>
               </div>
-            </Reveal>
 
-            {/* Right: Editorial Serif Heading + exact Option 1 copy */}
-            <Reveal direction="right" delayMs={100} className="lg:col-span-6 lg:pl-8">
-              <h2
-                className="text-[clamp(2.25rem,3.8vw,3.3rem)] font-medium leading-[1.08] tracking-[-0.025em] text-[#111111]"
-                style={{ fontFamily: 'var(--font-opt2-serif)' }}
-              >
-                Quick &amp; Easy
-                <br />
-                Setup
-              </h2>
-
-              <p className="mt-6 max-w-md text-[14.5px] leading-[1.68] text-slate-600">
-                Our process is virtually seamless, so as not to interrupt the flow of business and
-                ensure that you will not face any disconnections from your customers while migrating
-                your payment system to PAYGCC.
-              </p>
-
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-1 flex-col">
+                <h3 className="text-[17.5px] font-semibold tracking-[-0.015em] text-[#111111]">
+                  Quick &amp; Easy Setup
+                </h3>
+                <p className="mt-2.5 text-[13.5px] leading-[1.6] text-slate-600">
+                  Our process is virtually seamless, so as not to interrupt the flow of business and
+                  ensure that you will not face any disconnections from your customers while migrating
+                  your payment system to PAYGCC.
+                </p>
                 <button
                   type="button"
                   onClick={() => onOpenContact('trial')}
-                  className="inline-flex h-[42px] items-center justify-center rounded-full bg-[#54EFB7] px-6 text-[13px] font-semibold text-[#0a0b0f] transition-all hover:-translate-y-0.5 hover:bg-[#3ee4a9] cursor-pointer"
+                  className="group/link mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-[13.5px] font-medium text-slate-600 transition-colors hover:text-[#111111] cursor-pointer"
                 >
-                  Try For Free
+                  <span>Try For Free</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-1" />
                 </button>
+              </div>
+            </Reveal>
+
+            {/* Card 2 — Alternative Financing */}
+            <Reveal delayMs={90} className="flex h-full flex-col">
+              <div className="group relative flex aspect-[1.06/1] w-full items-center justify-center overflow-hidden rounded-[14px] bg-[radial-gradient(circle_at_88%_82%,#C9C7B0_0%,#DDDCD3_48%,#E4E7E4_100%)] p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-8">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-8 left-4 h-40 w-40 rounded-full bg-white/45 blur-3xl"
+                />
+
+                <div className="relative z-10 w-full max-w-[270px] rounded-[14px] bg-white p-4 shadow-[0_18px_42px_rgba(15,23,42,0.12)] transition-transform duration-300 group-hover:-translate-y-1 sm:p-5">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-[12.5px] font-medium text-[#111111]">
+                      Buy now and pay later
+                    </p>
+                    <span className="inline-flex h-6 items-center rounded-md bg-[#7364FF]/12 px-2 text-[9.5px] font-bold tracking-wide text-[#7364FF]">
+                      BNPL
+                    </span>
+                  </div>
+
+                  <div className="mt-3.5 space-y-2">
+                    <div className="flex items-center justify-between rounded-[10px] border border-[#111111] bg-white px-3 py-2.5">
+                      <div className="text-left">
+                        <p className="text-[11.5px] font-medium text-[#111111]">Today</p>
+                        <p className="text-[10px] text-slate-500">BHD 30.750</p>
+                      </div>
+                      <ChevronRight className="h-3.5 w-3.5 text-[#111111]" />
+                    </div>
+                    <div className="flex items-center justify-between rounded-[10px] border border-slate-200 bg-white px-3 py-2.5">
+                      <div className="text-left">
+                        <p className="text-[11.5px] font-medium text-slate-700">In 1 month</p>
+                        <p className="text-[10px] text-slate-500">BHD 30.750</p>
+                      </div>
+                      <ChevronRight className="h-3.5 w-3.5 text-slate-500" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-1 flex-col">
+                <h3 className="text-[17.5px] font-semibold tracking-[-0.015em] text-[#111111]">
+                  Alternative Financing
+                </h3>
+                <p className="mt-2.5 text-[13.5px] leading-[1.6] text-slate-600">
+                  Offer your customers the chance to buy now and pay later through PAYGCC special
+                  financing feature.
+                </p>
                 <button
                   type="button"
                   onClick={() => onOpenContact('contact')}
-                  className="inline-flex h-[42px] items-center justify-center rounded-full border border-slate-300 bg-white px-6 text-[13px] font-medium text-[#111111] transition-colors hover:border-[#7364FF] hover:text-[#7364FF] cursor-pointer"
+                  className="group/link mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-[13.5px] font-medium text-slate-600 transition-colors hover:text-[#111111] cursor-pointer"
                 >
-                  Learn more
+                  <span>Learn more</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-1" />
+                </button>
+              </div>
+            </Reveal>
+
+            {/* Card 3 — Upgraded Checkout Experience */}
+            <Reveal delayMs={180} className="flex h-full flex-col">
+              <div className="group relative flex aspect-[1.06/1] w-full items-center justify-center overflow-hidden rounded-[14px] bg-[radial-gradient(circle_at_75%_24%,#96AB84_0%,#7B9571_46%,#5E7D5C_100%)] p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-8">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-8 left-1/3 h-40 w-40 rounded-full bg-[#A8BA8E]/40 blur-3xl"
+                />
+
+                <div className="relative z-10 w-full max-w-[270px] rounded-[14px] bg-white px-5 py-6 text-center shadow-[0_18px_42px_rgba(15,23,42,0.14)] transition-transform duration-300 group-hover:-translate-y-1">
+                  <div className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-slate-100 bg-slate-50 px-2.5 py-1">
+                    <PaygccLogo className="h-3.5 w-auto" />
+                    <span className="text-[10px] font-bold tracking-[0.08em] text-[#111111]">
+                      PAYGCC
+                    </span>
+                  </div>
+                  <p className="mt-3.5 text-[15.5px] font-semibold tracking-[-0.02em] text-[#111111]">
+                    Upgraded Checkout
+                  </p>
+                  <p className="mt-1.5 text-[11px] leading-[1.45] text-slate-500">
+                    Pay anywhere and anytime.
+                  </p>
+
+                  <div className="mt-4 flex items-center justify-between gap-2 rounded-[10px] border border-slate-200 bg-slate-50/70 px-3 py-2.5">
+                    <PaymentBadgeSvg id="benefit" className="h-4 w-auto" />
+                    <PaymentBadgeSvg id="visa" className="h-3.5 w-auto" />
+                    <PaymentBadgeSvg id="mastercard" className="h-4 w-auto" />
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-1 flex-col">
+                <h3 className="text-[17.5px] font-semibold tracking-[-0.015em] text-[#111111]">
+                  Upgraded Checkout Experience
+                </h3>
+                <p className="mt-2.5 text-[13.5px] leading-[1.6] text-slate-600">
+                  PAYGCC ensures that your site is equipped for preparing payments at all times that
+                  permits your clients to pay anywhere and anytime.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => onOpenContact('contact')}
+                  className="group/link mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-[13.5px] font-medium text-slate-600 transition-colors hover:text-[#111111] cursor-pointer"
+                >
+                  <span>Learn more</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-1" />
                 </button>
               </div>
             </Reveal>
