@@ -7,6 +7,17 @@ interface RevealProps {
   delayMs?: number;
 }
 
+function isStaticMode(): boolean {
+  if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  return (
+    params.has('preview') ||
+    params.get('capture') === '1' ||
+    Boolean(document.documentElement.dataset.previewMode) ||
+    document.documentElement.dataset.captureMode === 'true'
+  );
+}
+
 /**
  * Lightweight IntersectionObserver scroll reveal using compositor-only
  * transform and opacity transitions.
@@ -18,16 +29,17 @@ export function Reveal({
   delayMs = 0,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(() => isStaticMode());
 
   useEffect(() => {
+    if (visible) return;
     const node = ref.current;
     if (!node) return;
 
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
+    if (prefersReduced || isStaticMode()) {
       setVisible(true);
       return;
     }
@@ -46,7 +58,7 @@ export function Reveal({
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [visible]);
 
   const hiddenTransform =
     direction === 'left'
@@ -57,15 +69,19 @@ export function Reveal({
           ? 'scale(0.95) translate3d(0, 14px, 0)'
           : 'translate3d(0, 24px, 0)';
 
+  const staticNow = isStaticMode();
+
   return (
     <div
       ref={ref}
       className={className}
       style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? 'translate3d(0, 0, 0) scale(1)' : hiddenTransform,
-        transition: `opacity 680ms cubic-bezier(0.19, 1, 0.22, 1) ${delayMs}ms, transform 740ms cubic-bezier(0.19, 1, 0.22, 1) ${delayMs}ms`,
-        willChange: visible ? 'auto' : 'transform, opacity',
+        opacity: visible || staticNow ? 1 : 0,
+        transform: visible || staticNow ? 'translate3d(0, 0, 0) scale(1)' : hiddenTransform,
+        transition: staticNow
+          ? 'none'
+          : `opacity 680ms cubic-bezier(0.19, 1, 0.22, 1) ${delayMs}ms, transform 740ms cubic-bezier(0.19, 1, 0.22, 1) ${delayMs}ms`,
+        willChange: visible || staticNow ? 'auto' : 'transform, opacity',
       }}
     >
       {children}
@@ -85,16 +101,17 @@ interface InViewStageProps {
  */
 export function InViewStage({ children, className = '' }: InViewStageProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
+  const [inView, setInView] = useState(() => isStaticMode());
 
   useEffect(() => {
+    if (inView) return;
     const node = ref.current;
     if (!node) return;
 
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
+    if (prefersReduced || isStaticMode()) {
       setInView(true);
       return;
     }
@@ -111,10 +128,10 @@ export function InViewStage({ children, className = '' }: InViewStageProps) {
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [inView]);
 
   return (
-    <div ref={ref} data-inview={inView} className={className}>
+    <div ref={ref} data-inview={inView || isStaticMode()} className={className}>
       {children}
     </div>
   );
@@ -125,8 +142,10 @@ export function InViewStage({ children, className = '' }: InViewStageProps) {
  */
 export function ScrollProgressBar() {
   const barRef = useRef<HTMLDivElement>(null);
+  const staticMode = isStaticMode();
 
   useEffect(() => {
+    if (staticMode) return;
     const bar = barRef.current;
     if (!bar) return;
 
@@ -161,11 +180,14 @@ export function ScrollProgressBar() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, []);
+  }, [staticMode]);
+
+  if (staticMode) return null;
 
   return (
     <div
       aria-hidden="true"
+      data-floating-chrome="true"
       className="pointer-events-none fixed left-0 right-0 top-0 z-50 h-[2.5px] bg-transparent"
     >
       <div
@@ -200,7 +222,7 @@ export function CountUpStat({ rawValue }: CountUpProps) {
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
+    if (prefersReduced || isStaticMode()) {
       setDisplay(rawValue);
       return;
     }

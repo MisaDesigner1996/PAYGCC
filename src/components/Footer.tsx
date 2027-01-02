@@ -197,7 +197,10 @@ export function Footer({ onOpenContact, onOpenLegal }: FooterProps) {
       </footer>
 
       {/* Floating bottom-right WhatsApp & Scroll-to-Top buttons (exact original PAYGCC + Telr detail) */}
-      <div className="fixed bottom-4 right-3 z-30 flex flex-col gap-1.5 sm:bottom-5 sm:right-5 sm:gap-2">
+      <div
+        data-floating-chrome="true"
+        className="fixed bottom-4 right-3 z-30 flex flex-col gap-1.5 sm:bottom-5 sm:right-5 sm:gap-2"
+      >
         <a
           href="tel:+97317404977"
           aria-label="WhatsApp support +973 17404 977"

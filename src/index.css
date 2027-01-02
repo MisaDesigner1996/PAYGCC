@@ -523,3 +523,63 @@
     display: none !important;
   }
 }
+
+/* ── Live Cover Preview Iframes (?preview=desktop|mobile) & Export Capture Mode (?capture=1) ── */
+html[data-preview-mode],
+html[data-preview-mode] body {
+  overflow: hidden !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-capture-mode="true"],
+html[data-capture-mode="true"] body {
+  scroll-behavior: auto !important;
+  overflow-x: hidden !important;
+}
+
+html[data-preview-mode] [data-floating-chrome="true"],
+html[data-capture-mode="true"] [data-floating-chrome="true"] {
+  display: none !important;
+}
+
+html[data-preview-mode] header.sticky,
+html[data-capture-mode="true"] header.sticky {
+  position: relative !important;
+  top: 0 !important;
+}
+
+html[data-preview-mode] *,
+html[data-preview-mode] *::before,
+html[data-preview-mode] *::after,
+html[data-capture-mode="true"] *,
+html[data-capture-mode="true"] *::before,
+html[data-capture-mode="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  animation-play-state: paused !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0ms !important;
+}
+
+html[data-preview-mode] .inview-item,
+html[data-preview-mode] .inview-item-left,
+html[data-preview-mode] .inview-item-right,
+html[data-capture-mode="true"] .inview-item,
+html[data-capture-mode="true"] .inview-item-left,
+html[data-capture-mode="true"] .inview-item-right {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html[data-preview-mode] .inview-line,
+html[data-capture-mode="true"] .inview-line {
+  transform: scaleY(1) !important;
+}
+
+html[data-preview-mode] .card-sheen::after,
+html[data-preview-mode] .btn-sheen::before,
+html[data-capture-mode="true"] .card-sheen::after,
+html[data-capture-mode="true"] .btn-sheen::before {
+  display: none !important;
+}
